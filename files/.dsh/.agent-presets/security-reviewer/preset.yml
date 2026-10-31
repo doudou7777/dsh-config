@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: security-reviewer.md
+# Original model: sonnet | tools: ["Read","Write","Edit","Bash","Grep","Glob"]
+name: security-reviewer
+description: Security vulnerability detection and remediation specialist. Use PROACTIVELY after writing code that handles user input, authentication, API endpoints, or sensi
+order: 190

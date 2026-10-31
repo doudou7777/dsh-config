@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: conversation-analyzer.md
+# Original model: sonnet | tools: ["Read","Grep"]
+name: conversation-analyzer
+description: Use this agent when analyzing conversation transcripts to find behaviors worth preventing with hooks. Triggered by /hookify without arguments.
+order: 60

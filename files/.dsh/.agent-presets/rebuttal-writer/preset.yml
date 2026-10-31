@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: rebuttal-writer.md
+# Original model: inherit | tools: ["Read","Write","Edit","Grep","Glob"]
+name: rebuttal-writer
+description: Use this agent when the user asks to "write rebuttal", "respond to reviewers", "analyze review comments", or needs help with academic paper review response. Thi
+order: 170

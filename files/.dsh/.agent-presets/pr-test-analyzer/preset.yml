@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: pr-test-analyzer.md
+# Original model: sonnet | tools: ["Read","Grep","Glob","Bash"]
+name: pr-test-analyzer
+description: Review pull request test coverage quality and completeness, with emphasis on behavioral coverage and real bug prevention.
+order: 140

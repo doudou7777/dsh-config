@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: build-error-resolver.md
+# Original model: sonnet | tools: ["Read","Write","Edit","Bash","Grep","Glob"]
+name: build-error-resolver
+description: Build and TypeScript error resolution specialist. Use PROACTIVELY when build fails or type errors occur. Fixes build/type errors only with minimal diffs, no arc
+order: 10

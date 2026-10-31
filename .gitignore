@@ -1,0 +1,15 @@
+# 本地真实凭据永不入库
+.credentials.yaml
+**/.credentials.yaml
+secrets/.credentials.yaml
+
+# 依赖与产物
+node_modules/
+*.zip
+*.pyc
+__pycache__/
+
+# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store

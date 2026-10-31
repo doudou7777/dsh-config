@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: tdd-guide.md
+# Original model: inherit | tools: ["Read","Write","Edit","Bash","Grep"]
+name: tdd-guide
+description: Test-driven development guide for writing tests first, implementing the smallest passing change, and keeping verification tight. Use when the user explicitly wa
+order: 210

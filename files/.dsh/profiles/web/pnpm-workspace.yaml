@@ -1,0 +1,22 @@
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+allowBuilds:
+  cloudflared: false
+  cpu-features: false
+  node-pty: false
+  ssh2: false
+minimumReleaseAgeExclude:
+  - '@furongjun1999/dsh-memory@0.7.1 || 0.9.18'
+  - billion-context@0.1.181 || 0.1.182 || 0.1.199 || 0.1.200
+  - dshmarket@1.66.39 || 1.73.6
+  - '@anionex/dsh-vision-toolkit@0.1.47'
+  - dsh-cost-meter@1.9.6
+  - dsh-wsl-tool@2.2.4
+  - '@wxg-prc-cpg/browser-skill-dsh-plugin@0.4.0'
+  - '@nanmicoder/dsh-agent-teams@0.1.28'
+patchedDependencies:
+  '@linxin666/dsh-desktop-launcher@0.3.13': patches/@linxin666__dsh-desktop-launcher@0.3.13.patch
+  gongwen-skill@2.15.0: patches/gongwen-skill@2.15.0.patch

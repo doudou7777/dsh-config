@@ -1,0 +1,23 @@
+ui-onboarding:
+  welcomeNoticeVersion: 2026-08-13.1
+pet:
+  visible: true
+  size: 160
+  right: 85
+  bottom: 148
+  petId: whale-girl-refined
+dsh-better-sidebar:
+  openByDefault: true
+permission:
+  defaultPreset: danger-full-access
+desktop-launcher:
+  enabled: true
+  dshCommand: 'C:\Users\51509\AppData\Roaming\npm\dsh.cmd'
+agent-default-model:
+  provider: vision-toolkit-deepseek-official
+  model: deepseek-v4-flash
+  reasoningEffort: max
+skin-custom-theme:
+  applied: false
+ui-theme:
+  preference: light

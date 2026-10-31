@@ -1,0 +1,194 @@
+diff --git a/dsh/client.js b/dsh/client.js
+index 666fa92b401889dc72a12356109a2c04327d1bde..e33a4f62edcc7e0b95bee3b5105e34a3ee8da53a 100644
+--- a/dsh/client.js
++++ b/dsh/client.js
+@@ -7,7 +7,7 @@
+ //   - 只写纯 JavaScript：无 TS/JSX/import/require，React 用 React.createElement
+ //   - 设置侧边栏平级菜单：注册 settings.section（id=gongwen-styles, order=20,
+ //     label=文档样式配置），取代原 settings.plugin.item 插件配置卡片
+-//   - 通过 ctx.settingsScope.bind({ namespace }) 读写官方 settings 命名空间（revision 设栅）
++//   - 通过 ctx.webUiSettings.bind({ namespace }) 读写官方 settings 命名空间（revision 设栅）
+ //   - 样式使用 --dsw-alias-* 语义 token，不写死颜色
+ //   - 打包格式 = loader 的 lazy-CJS factory 产物（window.__ModuleLoader__.load）
+ 
+@@ -443,32 +443,45 @@ window.__ModuleLoader__.load({
+     // settings.section 在设置侧边栏出现独立平级菜单）
+     exports.apply = function (ctx) {
+       var slots = ctx.get("slots");
+-      var settingsScope = ctx.get("settingsScope");
+-      if (!slots || !settingsScope) return;
+-
+-      var scope = settingsScope.bind({ namespace: NS });
+-      var controller = makeCardController(scope);
+-
+-      // 注册设置侧边栏平级菜单「文档样式配置」
+-      slots.inject("settings.section", function () {
+-        return slots.register({
+-          name: "settings.section",
+-          id: "gongwen-styles",
+-          order: 20,
+-          label: "文档样式配置",
+-          locale: "settings",
+-          inject: function () {
+-            return { face: controller };
+-          },
+-        }, GongwenStylesSection);
+-      });
++      if (!slots) return;
++
++      // DSH 0.2.0：客户端设置服务注册名从 settingsScope 改为 webUiSettings，
++      // 且它由 @linxin666/dsh-web-all 的折叠子模块「异步」挂载
++      // （mountClientChildren → await fetchActiveRows，最多等 1500ms）。
++      // 若在本插件的 inject 里硬声明该服务，客户端名单 settle 时它尚未发布，
++      // 本插件会被判 pending 并触发 "web boot: N entries did not activate"
++      // 致命错误。故改为延迟绑定——web-all 家族插件也都是用 ctx.get 软读。
++      var bind = function (svcCtx) {
++        var settingsScope = svcCtx.get("webUiSettings") ?? svcCtx.get("settingsScope");
++        if (!settingsScope) return;
++
++        var scope = settingsScope.bind({ namespace: NS });
++        var controller = makeCardController(scope);
++
++        // 注册设置侧边栏平级菜单「文档样式配置」
++        slots.inject("settings.section", function () {
++          return slots.register({
++            name: "settings.section",
++            id: "gongwen-styles",
++            order: 20,
++            label: "文档样式配置",
++            locale: "settings",
++            inject: function () {
++              return { face: controller };
++            },
++          }, GongwenStylesSection);
++        });
++
++        // 插件卸载时释放订阅
++        ctx.effect(function () {
++          return function () { controller.dispose(); };
++        }, "gongwen-skill: client controller cleanup");
++      };
+ 
+-      // 插件卸载时释放订阅
+-      ctx.effect(function () {
+-        return function () { controller.dispose(); };
+-      }, "gongwen-skill: client controller cleanup");
++      if (typeof ctx.inject === "function") ctx.inject(["webUiSettings"], bind);
++      else bind(ctx); // 无 ctx.inject 的旧客户端：服务已就绪时直接绑定
+     };
+-    exports.inject = ["slots", "settingsScope"];
++    exports.inject = ["slots"];
+ 
+     return module.exports;
+   },
+diff --git a/dsh/index.js b/dsh/index.js
+index 4da89f2ce498b247083a338a0d67393b476024ca..69dda505ba3743385f678e4ba6632814c3b7c5c3 100644
+--- a/dsh/index.js
++++ b/dsh/index.js
+@@ -9,8 +9,10 @@
+ //   * inject: ['tools'] — 官方 ctx.tools.register(defineTool(...)) 注册模型工具，
+ //     schema 自动流入系统提示词组装（无需手动拼接工具 schema）
+ //   * ctx.systemPrompt.section 注入 AI 工作指引（可选服务，缺失不阻塞）
+-//   * ctx.settings.register('gongwen-skill') 官方设置命名空间（schemastery schema），
+-//     scope.watch 回写 ~/.gongwen-skill/dsh-config.json 保持 CLI 兼容
++//   * 导出 Config (schemastery schema) + ctx.settings.configure({auto})：
++//     DSH 0.2.0 起设置页由 entry 的 Config schema 自动派生（旧的
++//     ctx.settings.register / scope.watch 已不存在），apply 收到 config 后
++//     回写 ~/.gongwen-skill/dsh-config.json 保持 CLI 兼容
+ //   * call() 透传 Python CLI（向后兼容旧调用方）
+ //
+ // 技能发现走文件系统（~/.dsh/skills/gongwen-skill/，方式一），插件不再
+@@ -265,6 +267,16 @@ function _build_settings_schema() {
+   });
+ }
+ 
++// config 是否偏离 schema 默认值。全默认时不回写 dsh-config.json，
++// 保持「无配置文件 ⇒ CLI 走自身默认」的原有行为（runCli 只在文件存在时注入覆盖）。
++function _has_user_overrides(config) {
++  try {
++    return JSON.stringify(config) !== JSON.stringify(_build_settings_schema()({}));
++  } catch {
++    return true;
++  }
++}
++
+ // 运行一条 gongwen CLI 命令（call() 与模型工具 execute 共用）
+ // @param command - gongwen 命令名
+ // @param args - CLI 参数对象（键名即参数名，含位置参数）
+@@ -492,8 +504,12 @@ export const description =
+ // 分别用 ctx.get / ctx.inject 处理，避免在未挂载对应提供方的组合中阻塞插件加载。
+ export const inject = ["tools"];
+ 
++// DSH 0.2.0 设置页 schema：SettingsForms.describe() 从 entry 的 Config 自动派生表单，
++// 字段值存进 profile 的 cordis.patch.yml，加载时作为 apply(ctx, config) 的第二参传入。
++export const Config = _build_settings_schema();
++
+ // apply() — Cordis 生命周期管理（所有注册均为可逆副作用）
+-export function apply(ctx) {
++export function apply(ctx, config) {
+   const disposers = [];
+ 
+   // 软探测 gongwen 根目录：找不到仅记录，不阻塞插件自身注册
+@@ -528,39 +544,48 @@ export function apply(ctx) {
+       }
+     }
+ 
+-    // 3. 注册官方设置命名空间（ctx.settings 为可选服务，延迟注入，缺失不阻塞）
++    // 3. 配置设置页（ctx.settings 为可选服务，延迟注入，缺失不阻塞）
++    // DSH 0.2.0 的 ctx.settings 是 SettingsForms：表单字段由本模块导出的 Config
++    // schema 自动派生，configure({auto:true}) 只为「生成自动页面」表态。旧的
++    // register(ns, schema) / scope.update() / scope.watch() 均已移除。
+     try {
+       ctx.inject(["settings"], (settingsCtx) => {
+         try {
+-          const schema = _build_settings_schema();
+-          const scope = settingsCtx.settings.register(SETTINGS_NS, schema, { applies: "live" });
++          const settings = settingsCtx.settings;
++          const dispose = settings.configure({ auto: true });
++          if (typeof dispose === "function") disposers.push(dispose);
+ 
+-          // 一次性迁移：dsh-config.json → settings 命名空间（仅当用户层为空）
++          // 一次性迁移：dsh-config.json → 设置页（仅当用户层为空）
++          let migrated = false;
+           try {
+             const legacy = _read_config();
+             if (legacy) {
+-              const desc = settingsCtx.settings
++              const desc = settings
+                 .describe({ redactSecrets: true })
+                 .find((d) => d.ns === SETTINGS_NS);
+               const userEmpty = !desc || !desc.user || Object.keys(desc.user).length === 0;
+-              if (userEmpty) void scope.update(legacy);
++              if (userEmpty) {
++                void settings.update(SETTINGS_NS, legacy);
++                migrated = true;
++              }
+             }
+           } catch {
+-            // 迁移失败不影响注册
++            // 迁移失败不影响设置页
+           }
+ 
+-          // watch：settings 变更 → 回写 dsh-config.json（CLI 侧事实源，保持兼容）
+-          const off = scope.watch((next) => {
++          // 设置页 → dsh-config.json 单向同步（CLI 侧仍以该文件为事实源）。
++          // 迁移那一轮跳过：本轮 config 还是迁移前的旧值，写回会覆盖刚迁走的源文件。
++          if (!migrated && config && _has_user_overrides(config)) {
+             try {
+-              _write_config(next);
++              _write_config(config);
+             } catch (e) {
+               console.error("[gongwen-skill] settings sync failed:", e);
+             }
+-          });
+-          disposers.push(off);
+-          ctx.logger?.info?.("gongwen-skill: settings namespace registered");
++          }
++
++          ctx.logger?.info?.("gongwen-skill: settings page configured");
+         } catch (e) {
+-          console.error("[gongwen-skill] settings registration failed:", e);
++          console.error("[gongwen-skill] settings configure failed:", e);
+         }
+       });
+     } catch (e) {

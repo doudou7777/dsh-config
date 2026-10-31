@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: kaggle-miner.md
+# Original model: inherit | tools: []
+name: kaggle-miner
+description: Migrated Claude Code agent kaggle-miner
+order: 80

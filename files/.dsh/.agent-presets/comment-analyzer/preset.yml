@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: comment-analyzer.md
+# Original model: sonnet | tools: ["Read","Grep","Glob","Bash"]
+name: comment-analyzer
+description: Analyze code comments for accuracy, completeness, maintainability, and comment rot risk.
+order: 50

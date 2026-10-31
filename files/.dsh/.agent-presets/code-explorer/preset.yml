@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: code-explorer.md
+# Original model: sonnet | tools: ["Read","Grep","Glob","Bash"]
+name: code-explorer
+description: Deeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, and documenting dependencies to inform new development.
+order: 20

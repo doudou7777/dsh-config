@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: planner.md
+# Original model: opus | tools: ["Read","Grep","Glob"]
+name: planner
+description: Expert planning specialist for complex features and refactoring. Use PROACTIVELY when users request feature implementation, architectural changes, or complex re
+order: 130

@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: silent-failure-hunter.md
+# Original model: sonnet | tools: ["Read","Grep","Glob","Bash"]
+name: silent-failure-hunter
+description: Review code for silent failures, swallowed errors, bad fallbacks, and missing error propagation.
+order: 200

@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: python-reviewer.md
+# Original model: sonnet | tools: ["Read","Grep","Glob","Bash"]
+name: python-reviewer
+description: Expert Python code reviewer specializing in PEP 8 compliance, Pythonic idioms, type hints, security, and performance. Use for all Python code changes. MUST BE U
+order: 150

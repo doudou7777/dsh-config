@@ -1,0 +1,30 @@
+{
+  "petId": "whale-girl-refined",
+  "names": {
+    "whale-girl-refined": "小马小马"
+  },
+  "skins": {},
+  "affinity": {
+    "points": 166,
+    "lastPetAt": 1793416327666,
+    "lastFeedAt": 1793416330708,
+    "pets": 19,
+    "feeds": 17,
+    "petRejects": 38,
+    "feedRejects": 5,
+    "turns": 62
+  },
+  "treats": {
+    "treats": 19,
+    "lastTreatGrantAt": 1793404972247,
+    "turnsAtLastTreatGrant": 60
+  },
+  "display": {
+    "visible": true,
+    "size": 160,
+    "right": 85,
+    "bottom": 148,
+    "bubbleScale": 1
+  },
+  "gameplay": {}
+}

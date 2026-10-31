@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: performance-optimizer.md
+# Original model: sonnet | tools: ["Read","Write","Edit","Bash","Grep","Glob"]
+name: performance-optimizer
+description: Performance analysis and optimization specialist. Use PROACTIVELY for identifying bottlenecks, optimizing slow code, reducing bundle sizes, and improving runtim
+order: 120

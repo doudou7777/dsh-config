@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: loop-operator.md
+# Original model: sonnet | tools: ["Read","Grep","Glob","Bash","Edit"]
+name: loop-operator
+description: Operate autonomous agent loops, monitor progress, and intervene safely when loops stall.
+order: 100

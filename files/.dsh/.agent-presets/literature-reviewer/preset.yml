@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: literature-reviewer.md
+# Original model: inherit | tools: []
+name: literature-reviewer
+description: Migrated Claude Code agent literature-reviewer
+order: 90

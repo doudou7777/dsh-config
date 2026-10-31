@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: pytorch-build-resolver.md
+# Original model: sonnet | tools: ["Read","Write","Edit","Bash","Grep","Glob"]
+name: pytorch-build-resolver
+description: PyTorch runtime, CUDA, and training error resolution specialist. Fixes tensor shape mismatches, device errors, gradient issues, DataLoader problems, and mixed p
+order: 160

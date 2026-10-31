@@ -1,0 +1,13 @@
+{
+  "version": 4,
+  "disabled": [],
+  "config": {},
+  "tags": [
+    {
+      "id": "288ca289-6d62-4471-8a6f-4de44a27550c",
+      "name": "通用",
+      "skillNames": [],
+      "default": true
+    }
+  ]
+}

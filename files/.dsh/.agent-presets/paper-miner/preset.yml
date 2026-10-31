@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: paper-miner.md
+# Original model: inherit | tools: []
+name: paper-miner
+description: Migrated Claude Code agent paper-miner
+order: 110

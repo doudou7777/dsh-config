@@ -1,0 +1,45 @@
+diff --git a/lib/client.js b/lib/client.js
+index a1f26691ea41a22657388103a601fe83664764f2..3722055f6554377cf46488c9ca90388f7327a401 100644
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -1495,12 +1495,17 @@ window.__ModuleLoader__.load({
+ 		const NS = "desktop-launcher";
+ 		/** Settings namespace the desktop-launcher card edits (the Host plugin registers it). */
+ 		const DESKTOP_LAUNCHER_NS = "desktop-launcher";
+-		/** Services required by this plugin. */
++		/** Services required by this plugin.
++		* NOTE: `webUiSettings` is deliberately absent. It is published by a folded
++		* child of @linxin666/dsh-web-all that mounts asynchronously
++		* (mountClientChildren -> await fetchActiveRows, up to 1500ms). Declaring it
++		* here keeps this entry pending when the client roster settles, which trips
++		* "web boot: N entries did not activate". It is bound late in apply().
++		*/
+ 		const inject = [
+ 			"slots",
+ 			"locale",
+ 			"connection",
+-			"settingsScope",
+ 			"remote"
+ 		];
+ 		/**
+@@ -1521,7 +1526,10 @@ window.__ModuleLoader__.load({
+ 					return () => {};
+ 				}
+ 			}, "desktop-launcher: dictionaries");
+-			const settingsScope = (ctx.get("webUiSettings") ?? ctx.settingsScope).bind({ namespace: DESKTOP_LAUNCHER_NS });
++			/* Late-bind the settings service (see the inject note above): the binder
++			* only exists once the aggregate's folded child has mounted. */
++			const bindSettings = (svcCtx) => {
++			const settingsScope = (svcCtx.get("webUiSettings") ?? svcCtx.settingsScope).bind({ namespace: DESKTOP_LAUNCHER_NS });
+ 			const read = () => {
+ 				const snapshot = settingsScope.getSnapshot();
+ 				return snapshot.status === "ready" ? snapshot.value : void 0;
+@@ -1558,6 +1566,8 @@ window.__ModuleLoader__.load({
+ 					return () => {};
+ 				}
+ 			});
++			};
++			if (typeof ctx.inject === "function") ctx.inject(["webUiSettings"], bindSettings);
+ 		}
+ 		//#endregion
+ 		exports.DesktopLauncherSettingsCard = DesktopLauncherSettingsCard;

@@ -1,0 +1,2 @@
+# 配置备份按字节原样保存，禁止换行/编码归一化（否则 restore.ps1 的 BOM 与 MANIFEST 的哈希会变）
+* -text

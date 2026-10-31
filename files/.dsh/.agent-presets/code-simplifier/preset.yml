@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: code-simplifier.md
+# Original model: sonnet | tools: ["Read","Write","Edit","Bash","Grep","Glob"]
+name: code-simplifier
+description: Simplifies and refines code for clarity, consistency, and maintainability while preserving behavior. Focus on recently modified code unless instructed otherwise
+order: 40

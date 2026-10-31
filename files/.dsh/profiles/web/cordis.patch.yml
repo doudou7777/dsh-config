@@ -1,0 +1,89 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+
+# Override the webserver default port: 3080 was landing inside the winnat
+# (Hyper-V/WSL) dynamic excluded-port range, causing `listen EACCES` at boot.
+# 8088 is outside the historically reserved blocks and rarely used by other
+# dev servers. The `ctx.webStartup.port ??` expression is kept so an explicit
+# `dsh web --port <n>` still wins over the default.
+# Bind 127.0.0.1 (loopback). DSH 0.2.1-rc.2+ rejects wildcard addresses such as
+# 0.0.0.0 at config load. For LAN/phone access, dsh-remote-web-ui keeps this
+# loopback bind and starts a runtime forwarder on the machine's LAN IPv4 from
+# its settings card; an explicit `dsh web --host <lan-ip>` still wins via the
+# `ctx.webStartup.host ??` expression.
+- id: webserver
+  name: '@deepseek-ai/dsh-host-webserver'
+  inject: [ webStartup ]
+  config:
+    host: !!js ctx.webStartup.host ?? '127.0.0.1'
+    port: !!js ctx.webStartup.port ?? 8088
+
+# 灵枢(dsh-memory)上游 LLM：从 DSH 凭据注入 DeepSeek API key 到 python 子进程
+# entry id 自插件 0.7.1 起带命名空间前缀（原 `dsh-memory` 已失效，patch 会报
+# "entry not found" 并静默丢掉下面的 config），故改为 furongjun1999-dsh-memory。
+# DEEPSEEK_API_KEY 仍被使用：0.7.1 起 aeis 能力库已下线，该键转为 hive /
+# 角色扮演续答调用上游 LLM 用。
+- id: furongjun1999-dsh-memory
+  config:
+    env:
+      # 密钥不入库：填你本机的 DeepSeek key（与 ~/.dsh/.credentials.yaml 里的一致）
+      DEEPSEEK_API_KEY: '__FILL_ME__'
+- id: web-ui-pet
+  name: "@linxin666/dsh-pet"
+  config:
+    visible: true
+    size: 160
+    right: 85
+    bottom: 148
+    petId: whale-girl-refined
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+- id: permission
+  name: "@deepseek-ai/dsh-permission-presets"
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: max
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    preference: dark
+# 从旧 settings.yaml 恢复：0.2.0 的 importLegacyDocument() 只导入了 pet 一节，
+# desktop-launcher 被整节丢弃（原值见 ~/.dsh/settings.yaml.imported）。
+# 不补的话 entry 走 schema 默认：enabled=false（路由不注册）、url=3080（端口不对）。
+- id: desktop-launcher
+  name: "@linxin666/dsh-desktop-launcher"
+  config:
+    enabled: true
+    dshCommand: 'C:\Users\51509\AppData\Roaming\npm\dsh.cmd'
+    url: 'http://127.0.0.1:8088'
+# 启用 web-all 的可选家族行「技能浏览器」。
+# web-all 自己的 cordis.patch.yml 把 web-ui-ssh / web-ui-liangshen /
+# web-ui-skill-explorer 三条标了 disabled: true（其注释称 opt-in rows），
+# 官方启用方式就是在用户层写 disabled: false —— 插件管理器里的开关写的也是这一条。
+# 包本体 @linxin666/dsh-client-ui-skill-explorer@0.4.4 已随 web-all 装好，
+# 无需另装。开关打开后 shell 行才会 apply → ledger 才会列出它 →
+# 浏览器端才会挂载它的折叠客户端子模块。
+- id: web-ui-skill-explorer
+  disabled: false
+- id: web-ui-usage
+  name: "@linxin666/dsh-usage"
+  config:
+    enabled: false

@@ -1,0 +1,50 @@
+{
+  "name": "dsh-profile-web",
+  "private": true,
+  "dependencies": {
+    "@anionex/dsh-vision-toolkit": "^0.1.48",
+    "@furongjun1999/dsh-memory": "0.9.18",
+    "@linxin666/dsh-client-ui-skill-explorer": "0.4.12",
+    "@linxin666/dsh-desktop-launcher": "0.3.13",
+    "@linxin666/dsh-web-all": "0.4.12",
+    "@liustack/modlens": "3.27.2",
+    "@michengai/dsh-skills-manager": "1.2.23",
+    "@nanmicoder/dsh-agent-teams": "0.1.28",
+    "@wxg-prc-cpg/browser-skill-dsh-plugin": "0.4.0",
+    "billion-context": "0.1.209",
+    "dsh-better-sidebar": "^0.28.2",
+    "dsh-cost-meter": "^1.9.46",
+    "dsh-image-gen": "0.10.0",
+    "dsh-plugin-wallpaper-engine": "1.4.0",
+    "dsh-skill-hub": "0.3.30",
+    "dsh-wsl-tool": "2.2.4",
+    "dshmarket": "^1.73.6",
+    "gongwen-skill": "^2.15.0"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dshmarket",
+        "@linxin666/dsh-web-all",
+        "@anionex/dsh-vision-toolkit",
+        "dsh-cost-meter",
+        "gongwen-skill",
+        "dsh-better-sidebar",
+        "@linxin666/dsh-desktop-launcher",
+        "@furongjun1999/dsh-memory",
+        "billion-context",
+        "@linxin666/dsh-client-ui-skill-explorer",
+        "@michengai/dsh-skills-manager",
+        "dsh-wsl-tool",
+        "@wxg-prc-cpg/browser-skill-dsh-plugin",
+        "@liustack/modlens",
+        "dsh-skill-hub",
+        "@nanmicoder/dsh-agent-teams",
+        "dsh-image-gen",
+        "dsh-plugin-wallpaper-engine"
+      ]
+    }
+  }
+}

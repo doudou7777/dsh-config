@@ -1,0 +1,5 @@
+# Migrated from Claude Code agent file: harness-optimizer.md
+# Original model: sonnet | tools: ["Read","Grep","Glob","Bash","Edit"]
+name: harness-optimizer
+description: Analyze and improve the local agent harness configuration for reliability, cost, and throughput.
+order: 70
