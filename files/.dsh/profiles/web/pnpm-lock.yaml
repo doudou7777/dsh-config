@@ -16,23 +16,23 @@ importers:
         specifier: ^0.1.48
         version: 0.1.48(@deepseek-ai/schemastery@3.18.5)
       '@furongjun1999/dsh-memory':
-        specifier: 0.9.18
-        version: 0.9.18
+        specifier: 0.9.21
+        version: 0.9.21
       '@linxin666/dsh-client-ui-skill-explorer':
-        specifier: 0.4.12
-        version: 0.4.12
+        specifier: 0.4.13
+        version: 0.4.13
       '@linxin666/dsh-desktop-launcher':
         specifier: 0.3.13
         version: 0.3.13(patch_hash=1d495121aeb4b4a8550783d37827e02ddd835c08dafce9181cc6098423e97279)
       '@linxin666/dsh-web-all':
-        specifier: 0.4.12
-        version: 0.4.12
+        specifier: 0.4.13
+        version: 0.4.13
       '@liustack/modlens':
         specifier: 3.27.2
         version: 3.27.2
       '@michengai/dsh-skills-manager':
-        specifier: 1.2.23
-        version: 1.2.23
+        specifier: 1.2.25
+        version: 1.2.25
       '@nanmicoder/dsh-agent-teams':
         specifier: 0.1.28
         version: 0.1.28(@deepseek-ai/schemastery@3.18.5)
@@ -40,8 +40,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0(@deepseek-ai/schemastery@3.18.5)
       billion-context:
-        specifier: 0.1.209
-        version: 0.1.209(@types/node@16.9.1)
+        specifier: 0.1.210
+        version: 0.1.210(@types/node@16.9.1)
       dsh-better-sidebar:
         specifier: ^0.28.2
         version: 0.28.2
@@ -61,8 +61,8 @@ importers:
         specifier: 2.2.4
         version: 2.2.4(@deepseek-ai/schemastery@3.18.5)
       dshmarket:
-        specifier: ^1.73.6
-        version: 1.73.6(@deepseek-ai/schemastery@3.18.5)
+        specifier: ^1.73.7
+        version: 1.73.7(@deepseek-ai/schemastery@3.18.5)
       gongwen-skill:
         specifier: ^2.15.0
         version: 2.15.0(patch_hash=cf03ac566cb71658e3118362c710683b099b291294675fdc76dfb77ad815c7af)(@deepseek-ai/schemastery@3.18.5)
@@ -192,8 +192,8 @@ packages:
   '@formkit/auto-animate@0.10.0':
     resolution: {integrity: sha512-KGomRttjUfORuPUaR/ZGQw+6xfMrTM+sxnILv7JAd9AmabU9rg9i6gF/iC0Ih+QpKCubJpCA/1DX9UHKE8cX+A==}
 
-  '@furongjun1999/dsh-memory@0.9.18':
-    resolution: {integrity: sha512-L2T3V6vtD+OY2Gfm6vJ2IEHF6l1GnOvAFYNF/50WXFyeqohVI4EmKN5RZvLdivkitOphiEuj1GN96Xs/nZk3nA==}
+  '@furongjun1999/dsh-memory@0.9.21':
+    resolution: {integrity: sha512-/Xl6bsSbHj6tcid6X6dTJvghan7KGz0rrw7WAkFN9KVMA31mstkQ/c+d2YoZOge4DH013pXZT0fisC2EN09Jag==}
     engines: {node: '>=22.19'}
     hasBin: true
     peerDependencies:
@@ -384,83 +384,90 @@ packages:
   '@lezer/yaml@1.0.4':
     resolution: {integrity: sha512-2lrrHqxalACEbxIbsjhqGpSW8kWpUKuY6RHgnSAFZa6qK62wvnPxA8hGOwOoDbwHcOFs5M4o27mjGu+P7TvBmw==}
 
-  '@linxin666/dsh-agents@0.4.12':
-    resolution: {integrity: sha512-fklVMmLHBdWsP1LgSZ63SwtsyeKeQ+c10MOPnoeT3irO5huBSJ05c3y67c9RzU0AMMEVx43SK07DI7gII/mCZA==}
+  '@linxin666/dsh-agents@0.4.13':
+    resolution: {integrity: sha512-WYxsyQKPo8mfKkDkMKQXcmbTHVHiM36scaTt2X8px9zVxVt3DmmrND/3epR88g3rvOJPP2zBTxnR0DAvNycB9w==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-browser-view@0.4.12':
-    resolution: {integrity: sha512-h1NdzI5/NHiq78nRRnQmBI9WmazHRK/lIHh86xUFKC5EYxaw018NQJxwEPI5hJw655x23dBDIzq3NbzJ+PRiuQ==}
+  '@linxin666/dsh-client-ui-browser-view@0.4.13':
+    resolution: {integrity: sha512-+hdPilJFmNg2kp5L6sJc5ysm0aCyVhSdKDBzR4c47NzrKsKIS3HGKu9wqBjuORwE3u+fpm0h24vNGhIxCUHG7A==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@linxin666/dsh-client-ui-community-plugins@0.4.12':
-    resolution: {integrity: sha512-muuV14JujCdUzyB//CPYc2MwB0v8rorcibZNowEYkepKjhXgJ9/QUR5HIPozaUA6wh5G4IFWlWQRrwybIYfLyw==}
+  '@linxin666/dsh-client-ui-community-plugins@0.4.13':
+    resolution: {integrity: sha512-dU2pYhYrPVnNFEuNDA6EHwocVbjT7xvRBa2tN7idxEYRJymF80l8WD/YTcll8SZggrVajZComsqUKCkvU/Sf3w==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-git-graph@0.4.12':
-    resolution: {integrity: sha512-ImI4Fip88IqDRSTfdlpjWoVMYZktDNvXlvYreTTCvZj8Htg/EjY1RtAJvHbQ/ZmsegyZdWA0iMNRMhPbR1DlsQ==}
+  '@linxin666/dsh-client-ui-git-graph@0.4.13':
+    resolution: {integrity: sha512-RSk+IUgA6ZCtq7+C6+9bo+ZG2JmfnTJMjcA9nuXnCLXUdTiT7baZaiyYjzUvZM3vckKnGVr+/ZrD7gU6ii4LaA==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-market@0.4.12':
-    resolution: {integrity: sha512-3yczMxNZsPFT/5/oH2B2YnpvmXBmUtuSpV1mw8yjd0XYm8jRvOLAxZSSiNfE7Ik2WjG7NPlT2o/rC66rJYT9IQ==}
+  '@linxin666/dsh-client-ui-market@0.4.13':
+    resolution: {integrity: sha512-C5Z6+gJhq113Mzz9Ml3g9o6CiCOyj9a7BelZVTh2grxwTGCg+Ut6sJXsrOQp+GPqj6D48xQ+iy9BtztNr3aw+Q==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-message-edit@0.4.12':
-    resolution: {integrity: sha512-jnw9XIkfdenA0UEbDCKTmrY5HYkdJdL8g0iCp+qA0abz02slWto6VPjJ5PamkZQZhqcmavjBuHQt7z41Bq0eMA==}
+  '@linxin666/dsh-client-ui-message-edit@0.4.13':
+    resolution: {integrity: sha512-nwz2Rj822VRT89zFspzG4dwZlYPF16QJsuL0B7jXwA3yoIpdhfFuhDhXF7qO2s2Apu2cx0KecMY3DvS2OarxwQ==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-plugin-manager@0.4.12':
-    resolution: {integrity: sha512-H/yC6zvVceSRRGEnPfUbwATQ3fd4Jro1yIHpqa2H9ZiOTN2LesfR6cPK8iiU7IAbrdk7H3Sh/jcogRM/fqGl1A==}
+  '@linxin666/dsh-client-ui-plugin-manager@0.4.13':
+    resolution: {integrity: sha512-vwTvbrJngcWQX+th0MnZpXA8rUDH0xteB583hDCaRHr3Dqh0ZTOdTgT6zczvwDLy5v51QDItBc8G00FhtM/x7w==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-preset-center@0.4.12':
-    resolution: {integrity: sha512-K5e2mFKmz5keMJbaQJ2Obk6ijpuWmcUwsA53ZchbTtu1RQSht77lIw4cG+wnKtJDrmYdDmoK7SuoS/O1aO2p4w==}
+  '@linxin666/dsh-client-ui-preset-center@0.4.13':
+    resolution: {integrity: sha512-vO1NXk+YOPRVq/LhOhc9csRf51m7svzOs/VUxr+3cthFKZeAPlXsfYAT2gDXbqZIROBlNMAfkK/6VEAxAs/AqA==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-skill-explorer@0.4.12':
-    resolution: {integrity: sha512-lbF+FB6p2y+qBl2wuBq7eeIDWbq0Px/Hgr1dXPflKEQwGfiqqwD1XnKHip9WmZChfsZvTFEYMeiGiaR1ChO0Gw==}
+  '@linxin666/dsh-client-ui-skill-explorer@0.4.13':
+    resolution: {integrity: sha512-28kM+2zJqSs2Je82V24T/qUcLfk1VXqcXToMZUuRnU81vwC7RTE+rcFczrvsTxx5lxasAXY2prsjWsRcn6/VQw==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-skin-center@0.4.12':
-    resolution: {integrity: sha512-RugNQs9a1ZoJthxiYCsqswcaSB7G4pMhCQ+EtrCpHgWIhycJwhq6jMOvbC0QgKNcyXSitiBZZ6+CjFP2IIOn+A==}
+  '@linxin666/dsh-client-ui-skin-center@0.4.13':
+    resolution: {integrity: sha512-3haAP2QWt4FpZe3FEohxjx1PzZOfFlzd5VGp2p0zfs0cAHvJNn/11H7YcGLr1LjlKrwG88ogBVR5OxrWWWTaNQ==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-task-board-github@0.4.12':
-    resolution: {integrity: sha512-fnY62lKTVb3k+GYW3yDQIJRmOXX19SZBbDyJBQ3vuHGARVhFjE74Z4MBQL2CeKtL8j+tlmMsIYldab8hDjA8Bg==}
+  '@linxin666/dsh-client-ui-task-board-github@0.4.13':
+    resolution: {integrity: sha512-Z/pqRU1Ey7Od+UezDYU99GO7BZSlT+wKEf4VfVDpQkIotyRVF24zh080j01uCPBDUx4aZvebASC78CuZlK8imw==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-task-board@0.4.12':
-    resolution: {integrity: sha512-P/nZPberlNx9bakSzt+djzcNvkS8X30I/FCasLTFRCuxFf+LTE12Ir5hvFvHWKxMJH6J7mxN85wWz4W6DMvdWA==}
+  '@linxin666/dsh-client-ui-task-board-team@0.4.13':
+    resolution: {integrity: sha512-sFftMThyUkzrz7vRotWIWdsWwE9FtzNNlZL6pDv/BLQhY5zE9zr9wjq+qWXGlW1xz+Cy968nKHIlhsIgGD9xYw==}
+    engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-client-ui-web-ui-settings@0.4.12':
-    resolution: {integrity: sha512-QMYRulUuh3L5KhhTP1DnhamKldyyzyiouMT5GuHHCEDZRMg/jJIklaOAXy8hSkU8HLJQzYkkj1EOqfT56E4Vmw==}
+  '@linxin666/dsh-client-ui-task-board@0.4.13':
+    resolution: {integrity: sha512-bZl7XsQlTIIxGjnxx/TppNtAKSxG74mp6UDLeN1ut55UdZ4DN2ZH2Fh7c8ACtyi47DR4+CLOXWZ4onUK1qJ8hg==}
+    peerDependencies:
+      '@deepseek-ai/dsh': '>=0.2.1-rc.3'
+      react: ^18.2.0
+
+  '@linxin666/dsh-client-ui-web-ui-settings@0.4.13':
+    resolution: {integrity: sha512-8yEApFKcDsQyz1U454xkrKXMgqsLijnX+PmmH5o+Mte9cuwegHXyWUr2rF0I+7ARFnSrLUYED0OIA6g2rsDCqA==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
@@ -472,84 +479,76 @@ packages:
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@linxin666/dsh-i18n@0.4.12':
-    resolution: {integrity: sha512-EBwhKprA3euVNm2LNsGgTCwm7GTA79Enwt9beva/N0E0Tk90TRpQkb+fsyrAAtVoy0GO5SQ5+kXR8kwHHk5Siw==}
+  '@linxin666/dsh-i18n@0.4.13':
+    resolution: {integrity: sha512-/zuyDSOjeOPubiXguwLQ3hseDN30lajURbggjDkyP5pY/IdUOhuWHrrKDlYPNCVRgFi14E4PVQqLR3xPiP7z8Q==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
 
-  '@linxin666/dsh-liangshen@0.4.12':
-    resolution: {integrity: sha512-gIb5zNfMNuUi5tdz0Y5exC5zr0bhVmZi/vVNbf54NOHzp52skYM4X2tLqTyN6xUJaiLuVEzKAOb2zvyInDkGwA==}
+  '@linxin666/dsh-liangshen@0.4.13':
+    resolution: {integrity: sha512-U9yMz51Q2Q9r/MvuHBGkdNhgEI7vAM+AAArKyK++9xcbmXblRROUQf2iFZzoxsVTLKh0JNEBULkrDTgfDkJPzg==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
 
-  '@linxin666/dsh-pet@0.4.12':
-    resolution: {integrity: sha512-mXVlbhlJPjFqZetOrXghsosxKXAwrXrvYx+M0YOjqcQbRLTSZpdw4d2gpiXsMhMJfd9us4mcON/poItCqkU4BQ==}
-    engines: {node: ^22.19.0 || >=24.0.0}
-    peerDependencies:
-      '@deepseek-ai/dsh': '>=0.2.1-rc.3'
-      react: ^18.2.0
-      react-dom: ^18.2.0
-
-  '@linxin666/dsh-remote-bridge@0.4.12':
-    resolution: {integrity: sha512-UcTQQnXiXGXRyGvdxTgArRgZu5I/vrpwfp3CeosV1fOtD2+hf7ID/58xhUowNYAryYkOzRPpF2FDEtbZ2Zk5ww==}
+  '@linxin666/dsh-pet@0.4.13':
+    resolution: {integrity: sha512-7ovGoDd/TFfhCtT7tMsQUBsvPJZ5vT2S7ZP7nyx9oyDOAnM3guCzy/hJubky5q4Wsy3nbXNCJN6EEC4weSg5nA==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@linxin666/dsh-remote-web-ui@0.4.12':
-    resolution: {integrity: sha512-PNJlLLH0QzSvjSfnkYCR2yGX7DMUg5ISX99uM5HuxtJSTgLyknC6q95fEMK1JTdCh5jzZ/p/dUBNNvRskAxTLg==}
+  '@linxin666/dsh-remote-bridge@0.4.13':
+    resolution: {integrity: sha512-aR6nKws1b0MaAv8lNrwx20XcIdl3svGEw6E0RAkz4rv3VlYPaxdHYuI78ANhjadNX3HYabO23bXoRt0H0jAogg==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@linxin666/dsh-session-archive@0.4.12':
-    resolution: {integrity: sha512-qF5jcigj9lXq6SMpoXrov0YjCqvpE8rJ4bZhrfwe10VQbRaZ9rCbKyplejhmtiEHsX0hXaqOhV9fXeRrBDtlng==}
+  '@linxin666/dsh-session-archive@0.4.13':
+    resolution: {integrity: sha512-P74raBswQzEbkYfqAfb27kGNyvs4CTSA+zA10OO3r2h4bX2eLujIow+wEret45ZQCINLG6KfaFCAzRlIRUik8A==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-ssh@0.4.12':
-    resolution: {integrity: sha512-3rVK+qmDmFNohsuo+pySkpPVOP4bIam8OcRECQSeZ6hA65+QD/xeo+Ezj6CG8YGihH8GMb/XUcKN45oVushEFg==}
-    engines: {node: ^22.19.0 || >=24.0.0}
-    peerDependencies:
-      '@deepseek-ai/dsh': '>=0.2.1-rc.3'
-      react: ^18.2.0
-      react-dom: ^18.2.0
-
-  '@linxin666/dsh-task-board-remote@0.4.12':
-    resolution: {integrity: sha512-RyJa2YBHN5ApjMCQ/4Mp5r1TgExHmN4/aCZn62x/8IGCr2BMAIemqGo97eU/fl7Ytm82VDYR3BxKod9uEsytug==}
-    engines: {node: ^22.19.0 || >=24.0.0}
-    peerDependencies:
-      '@deepseek-ai/dsh': '>=0.2.1-rc.3'
-
-  '@linxin666/dsh-update@0.4.12':
-    resolution: {integrity: sha512-xSJk7/o3uBYetsuPbbf7g3X+mlDRQIYPnh5UY1mrsFS/l4c+AAIcCpCZjRuT8u7TP1JStY8WqsGn195mVVttnQ==}
+  '@linxin666/dsh-ssh@0.4.13':
+    resolution: {integrity: sha512-jQRBkaSZ4MIFTkFzfV2yzwiD5OKGKAgzs0XjDX3uBkP2/ehjaZtvDOvJ6TOueSkVtJyppyKC4URX3r0Pj0QolQ==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
       react-dom: ^18.2.0
 
-  '@linxin666/dsh-usage@0.4.12':
-    resolution: {integrity: sha512-Mpg54lkuX0F+XIliWATHCBCGjjqsNxlkgmP6m7CvZ70pFESL3lQjDhL6QA1sAV8E8m87spdzFhuCveKpMYsC/Q==}
+  '@linxin666/dsh-task-board-remote@0.4.13':
+    resolution: {integrity: sha512-EvCUagq3liJyZKp7LFXZy3Z/xnKvRQ5qs9CbH4b6DEq6BlFMw22JLu1ocuGwyE94l2q+wM54hL5CvNKWSVyTOA==}
+    engines: {node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/dsh': '>=0.2.1-rc.3'
+
+  '@linxin666/dsh-update@0.4.13':
+    resolution: {integrity: sha512-qMeL+j2jHaaoCz+UFNeZ9Md7kuiHoIvgJz6vHE8R0cgMqRAq1Uwqle8OrO0KSS0Rlch7c7R35L+QT0gS/GQ/Ig==}
+    engines: {node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/dsh': '>=0.2.1-rc.3'
+      react: ^18.2.0
+      react-dom: ^18.2.0
+
+  '@linxin666/dsh-usage@0.4.13':
+    resolution: {integrity: sha512-x2z/OHLYmgdYE1RIMXzAG8R/KkR9+XFXq2ajKIVEqXUKMTXHDhlLFUKeXmNtWrNKl8dNbpSJzotmCvfLHTXqOw==}
     engines: {node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
       react: ^18.2.0
 
-  '@linxin666/dsh-web-all@0.4.12':
-    resolution: {integrity: sha512-kw5UWVFqSsMt9KKIBBY/Ifm5bYhD5psTqtU83xAw1Fxt/J1JP9S2p3iLjRsTh1yhyOfhgvGxP4KLlsD7wpNagQ==}
+  '@linxin666/dsh-web-all@0.4.13':
+    resolution: {integrity: sha512-foZAI0qiCSZcb6XfNLofASZikbfVh4aTTs4M3bZVldZ5PtauRBP2fg7HF07bXMja+VOtxrQxlRbUCaPfJ6rnXA==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
 
-  '@linxin666/dsh-win-bash@0.4.12':
-    resolution: {integrity: sha512-HhmI5r6dEj2ut/U0cA+onISObouRNVB336F9XUj7qjKVc4bkncaTAZZUDk9gZtjXMzB/br4hzC1lrpJBmcnAPw==}
+  '@linxin666/dsh-win-bash@0.4.13':
+    resolution: {integrity: sha512-KfXyDZkZBIfUyt/ZC87b71AVy5SwZOKcY0JMLYgy8M+IA5adz2fJWKnpnBUPDDRBKVpf+tiXyYtx3mKtrLVMcA==}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.1-rc.3'
 
@@ -564,8 +563,8 @@ packages:
   '@mermaid-js/parser@1.2.1':
     resolution: {integrity: sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw==}
 
-  '@michengai/dsh-skills-manager@1.2.23':
-    resolution: {integrity: sha512-bHwspWeTnOd8BW2Q+7+rIL8rytQP5eeLgnPRW3jugi228LtvxepYXk+wsh51zzqU5mU7nvJnyqxGpLfV1Z3Zrw==}
+  '@michengai/dsh-skills-manager@1.2.25':
+    resolution: {integrity: sha512-Qfbpi/Z4XxOqlWLbMamcIbCpT1KrooTjFaegvuf2dDIzfmHG0zzBt//CL9sF9D4G3nczZ+dkukPCc2fZmgR6VA==}
     engines: {dsh: '>=0.2.0-rc.1 <0.3.0-0', node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/cordis': '>=4.0.1 <5.0.0'
@@ -835,8 +834,8 @@ packages:
   bcrypt-pbkdf@1.0.2:
     resolution: {integrity: sha512-qeFIXtP4MSoi6NLqO12WfqARWWuCKi2Rn/9hJLEmtB5yTNr9DqFWkJRCf2qShWzPeAMRnOgCrq0sg/KLv5ES9w==}
 
-  billion-context@0.1.209:
-    resolution: {integrity: sha512-Lz43W6+WXlR/FkdWAvYVXrxsK8IqXx4sPjru/cYaxm8/DtO5na9HBFR9Ab46kYuC0Wx5vfKeO6X9rR9W/qs4lw==}
+  billion-context@0.1.210:
+    resolution: {integrity: sha512-pqB7O3jH/gVcnjHXqp5+CvxQZ/k1UXvpW9Q83i+vsf7AMBUfwe6WZHu4BXl8GLSuLyoRd33abengsoaIz41cAw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1245,8 +1244,8 @@ packages:
       '@deepseek-ai/schemastery':
         optional: true
 
-  dshmarket@1.73.6:
-    resolution: {integrity: sha512-dfE0kGbF/rVQAbUTLV8m2HTXOpeMjRBB4us0tNDKDGX9IDtNJStSHxT5TuIJaN+RG/PVzF8v1Z2zUyZJpM4RDg==}
+  dshmarket@1.73.7:
+    resolution: {integrity: sha512-uggdQHqzeBZ3P9tcl3jD7yPobyVDKdd8WAh4e1yg+Rhqfo2rKVYelSZQh5ASsTYHHeU7DNaD6ABycv4GT8v8Xg==}
     peerDependencies:
       '@deepseek-ai/cordis': ^4.0.1
       '@deepseek-ai/dsh-settings': ^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1
@@ -1676,9 +1675,6 @@ packages:
   zod@3.23.8:
     resolution: {integrity: sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g==}
 
-  zod@4.1.8:
-    resolution: {integrity: sha512-5R1P+WwQqmmMIEACyzSvo4JXHY5WiAFHRMg+zBZKgKS+Q1viRa0C1hmUKtHltoIFKtIdki3pRxkmpP74jnNYHQ==}
-
   zod@4.4.3:
     resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
 
@@ -1893,7 +1889,7 @@ snapshots:
 
   '@formkit/auto-animate@0.10.0': {}
 
-  '@furongjun1999/dsh-memory@0.9.18':
+  '@furongjun1999/dsh-memory@0.9.21':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
 
@@ -2247,58 +2243,62 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.11
 
-  '@linxin666/dsh-agents@0.4.12':
+  '@linxin666/dsh-agents@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
       zod: 4.4.3
 
-  '@linxin666/dsh-client-ui-browser-view@0.4.12':
+  '@linxin666/dsh-client-ui-browser-view@0.4.13':
     dependencies:
       ws: 8.22.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@linxin666/dsh-client-ui-community-plugins@0.4.12':
+  '@linxin666/dsh-client-ui-community-plugins@0.4.13':
     dependencies:
       schemastery: 3.18.0
 
-  '@linxin666/dsh-client-ui-git-graph@0.4.12':
+  '@linxin666/dsh-client-ui-git-graph@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
 
-  '@linxin666/dsh-client-ui-market@0.4.12':
+  '@linxin666/dsh-client-ui-market@0.4.13':
     dependencies:
       schemastery: 3.18.0
 
-  '@linxin666/dsh-client-ui-message-edit@0.4.12': {}
+  '@linxin666/dsh-client-ui-message-edit@0.4.13': {}
 
-  '@linxin666/dsh-client-ui-plugin-manager@0.4.12':
+  '@linxin666/dsh-client-ui-plugin-manager@0.4.13':
     dependencies:
       semver: 7.8.5
       yaml: 2.9.1
 
-  '@linxin666/dsh-client-ui-preset-center@0.4.12':
+  '@linxin666/dsh-client-ui-preset-center@0.4.13':
     dependencies:
       schemastery: 3.18.0
 
-  '@linxin666/dsh-client-ui-skill-explorer@0.4.12': {}
+  '@linxin666/dsh-client-ui-skill-explorer@0.4.13': {}
 
-  '@linxin666/dsh-client-ui-skin-center@0.4.12':
+  '@linxin666/dsh-client-ui-skin-center@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
       lightningcss: 1.33.0
 
-  '@linxin666/dsh-client-ui-task-board-github@0.4.12':
+  '@linxin666/dsh-client-ui-task-board-github@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
 
-  '@linxin666/dsh-client-ui-task-board@0.4.12':
+  '@linxin666/dsh-client-ui-task-board-team@0.4.13':
+    dependencies:
+      '@deepseek-ai/schemastery': 3.18.5
+
+  '@linxin666/dsh-client-ui-task-board@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
       marked: 18.1.2
 
-  '@linxin666/dsh-client-ui-web-ui-settings@0.4.12':
+  '@linxin666/dsh-client-ui-web-ui-settings@0.4.13':
     dependencies:
       schemastery: 3.18.0
       yaml: 2.9.1
@@ -2307,35 +2307,28 @@ snapshots:
     dependencies:
       schemastery: 3.18.0
 
-  '@linxin666/dsh-i18n@0.4.12': {}
+  '@linxin666/dsh-i18n@0.4.13': {}
 
-  '@linxin666/dsh-liangshen@0.4.12':
+  '@linxin666/dsh-liangshen@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
 
-  '@linxin666/dsh-pet@0.4.12':
+  '@linxin666/dsh-pet@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
       clsx: 2.1.1
 
-  '@linxin666/dsh-remote-bridge@0.4.12':
+  '@linxin666/dsh-remote-bridge@0.4.13':
     dependencies:
-      qrcode.react: 4.2.0
-
-  '@linxin666/dsh-remote-web-ui@0.4.12':
-    dependencies:
-      '@deepseek-ai/schemastery': 3.18.5
       cloudflared: 0.7.3
-      clsx: 2.1.1
       qrcode.react: 4.2.0
       yaml: 2.9.1
-      zod: 4.6.7
 
-  '@linxin666/dsh-session-archive@0.4.12':
+  '@linxin666/dsh-session-archive@0.4.13':
     dependencies:
       schemastery: 3.18.0
 
-  '@linxin666/dsh-ssh@0.4.12':
+  '@linxin666/dsh-ssh@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
       '@xterm/addon-fit': 0.11.0
@@ -2346,47 +2339,47 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@linxin666/dsh-task-board-remote@0.4.12': {}
+  '@linxin666/dsh-task-board-remote@0.4.13': {}
 
-  '@linxin666/dsh-update@0.4.12': {}
+  '@linxin666/dsh-update@0.4.13': {}
 
-  '@linxin666/dsh-usage@0.4.12':
+  '@linxin666/dsh-usage@0.4.13':
     dependencies:
       '@deepseek-ai/schemastery': 3.18.5
 
-  '@linxin666/dsh-web-all@0.4.12':
+  '@linxin666/dsh-web-all@0.4.13':
     dependencies:
-      '@linxin666/dsh-agents': 0.4.12
-      '@linxin666/dsh-client-ui-browser-view': 0.4.12
-      '@linxin666/dsh-client-ui-community-plugins': 0.4.12
-      '@linxin666/dsh-client-ui-git-graph': 0.4.12
-      '@linxin666/dsh-client-ui-market': 0.4.12
-      '@linxin666/dsh-client-ui-message-edit': 0.4.12
-      '@linxin666/dsh-client-ui-plugin-manager': 0.4.12
-      '@linxin666/dsh-client-ui-preset-center': 0.4.12
-      '@linxin666/dsh-client-ui-skill-explorer': 0.4.12
-      '@linxin666/dsh-client-ui-skin-center': 0.4.12
-      '@linxin666/dsh-client-ui-task-board': 0.4.12
-      '@linxin666/dsh-client-ui-task-board-github': 0.4.12
-      '@linxin666/dsh-client-ui-web-ui-settings': 0.4.12
-      '@linxin666/dsh-i18n': 0.4.12
-      '@linxin666/dsh-liangshen': 0.4.12
-      '@linxin666/dsh-pet': 0.4.12
-      '@linxin666/dsh-remote-bridge': 0.4.12
-      '@linxin666/dsh-remote-web-ui': 0.4.12
-      '@linxin666/dsh-session-archive': 0.4.12
-      '@linxin666/dsh-ssh': 0.4.12
-      '@linxin666/dsh-task-board-remote': 0.4.12
-      '@linxin666/dsh-update': 0.4.12
-      '@linxin666/dsh-usage': 0.4.12
-      '@linxin666/dsh-win-bash': 0.4.12
+      '@linxin666/dsh-agents': 0.4.13
+      '@linxin666/dsh-client-ui-browser-view': 0.4.13
+      '@linxin666/dsh-client-ui-community-plugins': 0.4.13
+      '@linxin666/dsh-client-ui-git-graph': 0.4.13
+      '@linxin666/dsh-client-ui-market': 0.4.13
+      '@linxin666/dsh-client-ui-message-edit': 0.4.13
+      '@linxin666/dsh-client-ui-plugin-manager': 0.4.13
+      '@linxin666/dsh-client-ui-preset-center': 0.4.13
+      '@linxin666/dsh-client-ui-skill-explorer': 0.4.13
+      '@linxin666/dsh-client-ui-skin-center': 0.4.13
+      '@linxin666/dsh-client-ui-task-board': 0.4.13
+      '@linxin666/dsh-client-ui-task-board-github': 0.4.13
+      '@linxin666/dsh-client-ui-task-board-team': 0.4.13
+      '@linxin666/dsh-client-ui-web-ui-settings': 0.4.13
+      '@linxin666/dsh-i18n': 0.4.13
+      '@linxin666/dsh-liangshen': 0.4.13
+      '@linxin666/dsh-pet': 0.4.13
+      '@linxin666/dsh-remote-bridge': 0.4.13
+      '@linxin666/dsh-session-archive': 0.4.13
+      '@linxin666/dsh-ssh': 0.4.13
+      '@linxin666/dsh-task-board-remote': 0.4.13
+      '@linxin666/dsh-update': 0.4.13
+      '@linxin666/dsh-usage': 0.4.13
+      '@linxin666/dsh-win-bash': 0.4.13
     transitivePeerDependencies:
       - bufferutil
       - react
       - react-dom
       - utf-8-validate
 
-  '@linxin666/dsh-win-bash@0.4.12': {}
+  '@linxin666/dsh-win-bash@0.4.13': {}
 
   '@liustack/modlens@3.27.2':
     dependencies:
@@ -2399,7 +2392,7 @@ snapshots:
     dependencies:
       '@chevrotain/types': 11.1.2
 
-  '@michengai/dsh-skills-manager@1.2.23':
+  '@michengai/dsh-skills-manager@1.2.25':
     dependencies:
       fflate: 0.8.3
 
@@ -2585,10 +2578,10 @@ snapshots:
     dependencies:
       tweetnacl: 0.14.5
 
-  billion-context@0.1.209(@types/node@16.9.1):
+  billion-context@0.1.210(@types/node@16.9.1):
     dependencies:
       mysql2: 3.24.6(@types/node@16.9.1)
-      zod: 4.1.8
+      zod: 4.6.7
     optionalDependencies:
       jimp: 1.6.1
     transitivePeerDependencies:
@@ -2916,7 +2909,7 @@ snapshots:
     optionalDependencies:
       '@deepseek-ai/schemastery': 3.18.5
 
-  dshmarket@1.73.6(@deepseek-ai/schemastery@3.18.5):
+  dshmarket@1.73.7(@deepseek-ai/schemastery@3.18.5):
     dependencies:
       js-yaml: 4.3.2
       undici: 7.30.1
@@ -3322,8 +3315,6 @@ snapshots:
 
   zod@3.23.8:
     optional: true
-
-  zod@4.1.8: {}
 
   zod@4.4.3: {}
 

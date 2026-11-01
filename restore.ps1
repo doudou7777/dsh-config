@@ -72,7 +72,7 @@ if (Test-Path $cred) {
 } else {
   if (-not (Test-Path $target) -and (Test-Path $example)) { Copy-Item $example $target -Force }
   Write-Warning "  仓库内不含任何密钥：已放一份模板到 ~/.dsh/.credentials.yaml"
-  Write-Warning "  待办: 把模板里的 __FILL_ME__ 换成真实值，并填 cordis.patch.yml:30 与 remote-web-ui-registry/web.json"
+  Write-Warning "  待办: 把模板里的 __FILL_ME__ 换成真实值，并填 cordis.patch.yml:30 与 remote-web-ui-registry/web.json / desktop.json"
 }
 
 Step "5/6 修正 dshCommand 为本机路径"
@@ -105,5 +105,5 @@ Write-Host "== 完成，接下来手动处理 ==" -ForegroundColor Green
 Write-Host "1) 启动: dsh web   （GUI: http://127.0.0.1:8088）"
 Write-Host "2) 工作区列表是源机器的路径（D:\test\... 等），建议删除 ~/.dsh/storages/workspace.json 让新机器重建，"
 Write-Host "   或逐条改成本机真实目录后再启动。"
-Write-Host "3) 密钥全在仓库外：按 README 第 8 节填 .credentials.yaml / cordis.patch.yml:30 / web.json，图像生成的 key 在设置卡里填。"
+Write-Host "3) 密钥全在仓库外：按 README 第 8 节填 .credentials.yaml / cordis.patch.yml:30 / web.json 与 desktop.json，图像生成的 key 在设置卡里填。"
 Write-Host "4) 余额/模型验证: 设置 -> 通用 里应显示 deepseek-official / deepseek-flash / reasoning max。"

@@ -5,25 +5,25 @@
   },
   "skins": {},
   "affinity": {
-    "points": 166,
-    "lastPetAt": 1793416327666,
-    "lastFeedAt": 1793416330708,
-    "pets": 19,
-    "feeds": 17,
-    "petRejects": 38,
+    "points": 265,
+    "lastPetAt": 1793434533400,
+    "lastFeedAt": 1793434536894,
+    "pets": 25,
+    "feeds": 21,
+    "petRejects": 41,
     "feedRejects": 5,
-    "turns": 62
+    "turns": 135
   },
   "treats": {
-    "treats": 19,
-    "lastTreatGrantAt": 1793404972247,
-    "turnsAtLastTreatGrant": 60
+    "treats": 20,
+    "lastTreatGrantAt": 1793494972247,
+    "turnsAtLastTreatGrant": 120
   },
   "display": {
     "visible": true,
     "size": 160,
-    "right": 85,
-    "bottom": 148,
+    "right": 694,
+    "bottom": 631,
     "bubbleScale": 1
   },
   "gameplay": {}

@@ -1,7 +1,7 @@
 # DSH 配置记录（用于另一台电脑复刻）
 
-采集自本机 Windows 上的 DeepSeek Harness（DSH），采集日期 2026-10-31。
-目标：把这台机器上已经调好的 DSH 环境（模型路由、权限、插件、预设、技能、皮肤、密钥）在新电脑上原样重建。
+采集自本机 Windows 上的 DeepSeek Harness（DSH）。首次采集 2026-10-31，本次刷新 **2026-11-01**（技能条目 58 → 40）。
+目标：把这台机器上已经调好的 DSH 环境（模型路由、权限、插件、预设、技能、桌宠、密钥）在新电脑上原样重建。
 
 ---
 
@@ -9,7 +9,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| OS | Windows（用户 `51509`） |
+| OS | Windows 11（build 26200，用户 `51509`） |
 | Node | v24.18.0 |
 | npm | 11.16.0 |
 | pnpm | 11.22.0 |
@@ -32,11 +32,11 @@ DSH 的 profile 是一叠插件 bundle 的补丁层：`~/.dsh/profiles/web/cordi
 dsh-config-backup\
   README.md                    ← 本文件
   restore.ps1                  ← 一键还原脚本（新机器上执行）
-  MANIFEST.json                ← 文件清单 + sha256
-  files\dsh-composed-config.yml ← `dsh --profile web --dump-config` 的完整合成结果（1424 行，最权威的现状快照）
-  files\.dsh\...                ← 需要放回 %USERPROFILE%\.dsh 的配置（不含 node_modules / 会话数据）
-  files\.agents\skills\...      ← 57 个技能真目录（放回 %USERPROFILE%\.agents\skills）
-  files\.claude\skills\...      ← 5 项中的真目录（4 个 symlink 已剔除，由 restore.ps1 重建 Junction）
+  MANIFEST.json                ← 文件清单 + 每个文件的 sha256（除自身外全覆盖）+ counts + 排除清单
+  files\dsh-composed-config.yml ← `dsh --profile web --dump-config` 的完整合成结果（1427 行，最权威的现状快照）
+  files\.dsh\...                ← 需要放回 %USERPROFILE%\.dsh 的配置（不含 node_modules / 会话数据 / .dsh-memory / skins）
+  files\.agents\skills\...      ← 40 个技能真目录（放回 %USERPROFILE%\.agents\skills）
+  files\.claude\skills\...      ← 0 个真目录：4 个 symlink 不入库，由 restore.ps1 重建 Junction
   secrets\credentials.example.yaml ← 凭据模板（本仓库不含任何真实密钥，__FILL_ME__ 需自行填）
 ```
 
@@ -65,22 +65,22 @@ dsh-config-backup\
 
 ## 4. 插件与依赖（`~/.dsh/profiles/web/package.json`）
 
-17 个依赖、20 个 bundle，加载顺序即 `dsh.profile.bundles` 数组顺序：
+18 个依赖、20 个 bundle，加载顺序即 `dsh.profile.bundles` 数组顺序：
 
 ```
 @deepseek-ai/dsh-base
 @deepseek-ai/dsh-web-app
-dshmarket ^1.73.6
-@linxin666/dsh-web-all 0.4.12
+dshmarket ^1.73.7
+@linxin666/dsh-web-all 0.4.13
 @anionex/dsh-vision-toolkit ^0.1.48
 dsh-cost-meter ^1.9.46
 gongwen-skill ^2.15.0
 dsh-better-sidebar ^0.28.2
 @linxin666/dsh-desktop-launcher 0.3.13
-@furongjun1999/dsh-memory 0.9.18
-billion-context 0.1.209
-@linxin666/dsh-client-ui-skill-explorer 0.4.12
-@michengai/dsh-skills-manager 1.2.23
+@furongjun1999/dsh-memory 0.9.21
+billion-context 0.1.210
+@linxin666/dsh-client-ui-skill-explorer 0.4.13
+@michengai/dsh-skills-manager 1.2.25
 dsh-wsl-tool 2.2.4
 @wxg-prc-cpg/browser-skill-dsh-plugin 0.4.0
 @liustack/modlens 3.27.2
@@ -116,9 +116,10 @@ scholar, security-reviewer, silent-failure-hunter, tdd-guide
 
 ## 6. 技能（两个根目录都会被加载）
 
-- `%USERPROFILE%\.agents\skills` —— **57 个真目录**，技能本体都在这里
-- `%USERPROFILE%\.claude\skills` —— 5 项：其中 4 项（experiment-data-tidy / find-skills / gongwen-skill / maintaining-windows-health）
-  是指向 `.agents\skills` 同名目录的 **Windows symlink**，只有 `实验数据整理` 是独立真目录（SKILL.md + 整理工具.py）
+- `%USERPROFILE%\.agents\skills` —— **40 个真目录**，技能本体都在这里
+- `%USERPROFILE%\.claude\skills` —— 4 项，全部是指向 `.agents\skills` 同名目录的 **Windows symlink**
+  （experiment-data-tidy / find-skills / gongwen-skill / maintaining-windows-health）；**0 个真目录**
+  （2026-11-01 删除了孤儿目录 `实验数据整理`，那是 2026-08-21 之前的旧版遗留）
 
 ⚠️ 移植陷阱：那 4 个 symlink 的目标是绝对路径 `C:\Users\51509\.agents\skills\...`，拷到新机器（用户名不同）就是死链。
 所以备份包里**没有**保留这 4 个链接，`restore.ps1` 第 3 步会用 Junction（`New-Item -ItemType Junction`，不需要管理员/开发者模式）
@@ -128,7 +129,8 @@ scholar, security-reviewer, silent-failure-hunter, tdd-guide
 
 ## 7. 皮肤 / 桌宠 / 市场
 
-- 皮肤：`~/.dsh/skins/catppuccin`（当前生效，见 `~/.dsh/skin-center-active.json` → `"active": "catppuccin"`）
+- 皮肤：**自 2026-11-01 起整目录不备份**（`~/.dsh/skins/` 已从仓库移除）。生效项仍记录在 `~/.dsh/skin-center-active.json`
+  （源机器当前是 `catppuccin`），新机器需在市场里重新安装皮肤
 - 壁纸目录 `~/.dsh/skin-center/wallpapers` 未备份（个人图片，按需单独拷）
 - 桌宠状态：`~/.dsh/pet.json`（petId `whale-girl-refined`，昵称「小马小马」，亲密度数据一并保留）
 - 市场：`~/profiles/web/.dsh-market/state.json` → `region: china`、自动选区域
@@ -146,7 +148,7 @@ scholar, security-reviewer, silent-failure-hunter, tdd-guide
 | --- | --- | --- |
 | `~/.dsh/.credentials.yaml` | 拿 `secrets/credentials.example.yaml` 复制改名（restore.ps1 会自动放一份） | `refs.DEEPSEEK_API_KEY`、`records.client-connection/browser-session.payload.secret` |
 | `~/.dsh/profiles/web/cordis.patch.yml:30` | 已在仓库里（值被抹掉） | 同一个 DeepSeek key，记忆体插件的 python 子进程要用 |
-| `~/.dsh/remote-web-ui-registry/web.json` | 已在仓库里（id/secret 被抹掉） | 手机/局域网接入的配对 secret；不用就删掉整个文件让 DSH 重新生成 |
+| `~/.dsh/remote-web-ui-registry/web.json`、`desktop.json` | 已在仓库里（id/secret 被抹掉） | 手机/局域网接入的配对 secret；不用就删掉整个文件让 DSH 重新生成 |
 
 环境背景（价值在“配了哪些、没配哪些”）：
 - `deepseek-official` 是唯一配了凭据的 provider（`credential: env`，读 `DEEPSEEK_API_KEY`）；其余 10 个（kimi-coding / minimax / minimax-cn / moonshotai / moonshotai-cn / openai-codex / opencode-go / openrouter / zai / zai-coding-cn）都是 `credential: none`，即未配置。
@@ -174,7 +176,8 @@ dsh web
 restore.ps1 做的事（可按需手工逐条执行）：
 1. 校验 `dsh`、`pnpm` 存在；
 2. `files\.dsh\*` 复制进 `%USERPROFILE%\.dsh\`（已存在的 `cordis.patch.yml` / `package.json` 会先存成 `.bak-<时间戳>`）；
-3. `files\.agents\skills`、`files\.claude\skills` 复制回家目录，并为 4 个 .claude 技能建 Junction；
+3. `files\.agents\skills` 复制回家目录；`files\.claude\skills` 只在包内存在时才复制（当前包里没有该目录），
+   再为 4 个 .claude 技能建 Junction（源目录缺失就跳过，不报错）；
 4. 检查 `%USERPROFILE%\.dsh\.credentials.yaml`：仓库里只有模板 `secrets\credentials.example.yaml`，脚本在文件缺失时会放一份模板过去，**`__FILL_ME__` 必须手工替换**；
 5. 把 `desktop-launcher.dshCommand` 改成本机 `(Get-Command dsh).Source`；
 6. `cd ~\.dsh\profiles\web; pnpm install`（`patchedDependencies` 会自动打上两个本地补丁）。
@@ -200,8 +203,8 @@ restore.ps1 做的事（可按需手工逐条执行）：
 - [ ] 插件管理器里 20 个 bundle 全部 loaded，无 `entry not found` 报错
 - [ ] 模型默认 `deepseek-official / deepseek-flash`，reasoning effort = max
 - [ ] 权限默认 `danger-full-access`（沙箱 danger-full-access + approval never）
-- [ ] 主题 dark，皮肤 catppuccin 生效，桌宠「小马小马」在右下
-- [ ] 技能列表：`.agents` 57 个 + `.claude` 5 个，技能浏览器（skill-explorer）可用
+- [ ] 主题 dark，桌宠「小马小马」在右下；皮肤需在市场重装（`skins/` 未备份）
+- [ ] 技能列表：`.agents` 40 个 + `.claude` 4 个 Junction，技能浏览器（skill-explorer）可用
 - [ ] Agent 预设 24 个可见，`liangshen` 的自定义 bash 工具能起
 - [ ] 用量面板仍为关闭（`web-ui-usage.enabled: false`）
 - [ ] DeepSeek 余额能刷出来（说明 `__FILL_ME__` 已换成真实 key）
@@ -216,12 +219,14 @@ restore.ps1 做的事（可按需手工逐条执行）：
 | `~/.dsh/sessions`、`attachments`、`dsh-session-archive`、`cache` | 会话历史与附件，属于个人数据，不是配置 |
 | `~/.dsh/logs`、`*.log`（web.log 等） | 运行日志 |
 | `~/.dsh/storages/cost-meter`（ledger.json 384 KB） | 用量账本，属于历史账单 |
-| `~/.dsh/.dsh-memory/data/mdcg`、`sleep/_sleep.jsonl` | 认知图记忆与睡眠事件，属于内容；只保了 `policy.json` |
+| `~/.dsh/.dsh-memory/`（整目录） | 认知图记忆与睡眠事件，属于内容；**2026-11-01 起整目录不备份**（旧版只保了 `data/policy.json`） |
+| `~/.dsh/skins/`（整目录） | 皮肤文件；**2026-11-01 起整目录不备份**（旧版曾收录 `skins/catppuccin/` 的 8 个文件） |
 | `~/.dsh/skin-center/wallpapers` | 个人壁纸图片 |
 | `~/.dsh/task-board`、`dsh-agents/ledger.json` | 任务板与团队运行记录（ledger 为空） |
 | `~/.dsh/storages/workspace.json` | 工作区索引含本机路径与真实姓名，**已从仓库删除**（新机器自动重建） |
 
 想连记忆一起搬：额外拷 `~/.dsh/.dsh-memory/data/mdcg`（先确认体积）。
+想连皮肤一起搬：额外拷 `~/.dsh/skins/<皮肤名>` 整个目录到新机器的同路径。
 
 ---
 
@@ -242,15 +247,38 @@ restore.ps1 做的事（可按需手工逐条执行）：
 | --- | --- | --- |
 | 删除真实凭据文件 | `secrets/.credentials.yaml` | 移除，替换为 `secrets/credentials.example.yaml`（结构保留，值改 `__FILL_ME__`） |
 | 抹掉 API key | `files/.dsh/profiles/web/cordis.patch.yml:30`、`files/dsh-composed-config.yml` | 改为 `'__FILL_ME__'`，并保留一行填写说明注释 |
-| 抹掉配对 secret | `files/.dsh/remote-web-ui-registry/web.json` | `id` / `secret` 均为占位符 |
+| 抹掉配对 secret | `files/.dsh/remote-web-ui-registry/web.json`、`desktop.json` | `id` / `secret` 均为占位符 |
 | 修正文档 | `README.md` 第 2/3/8/9/10/11 节 | 不再出现任何密钥明文，改成“怎么填” |
 | 修正脚本 | `restore.ps1` 第 4 步 | 有完整凭据就复制，没有就放模板并提示待办 |
 | 清理编译产物 | 3 个 `__pycache__/` | 删除（`*.pyc` 已进 `.gitignore`） |
 | 加防误提交 | `.gitignore` | 忽略 `.credentials.yaml` / `node_modules` / `*.zip` / `*.log` |
 
-扫描覆盖：全仓 167 个文件（含二进制按字节扫），模式 `sk-[A-Za-z0-9]{20,}`、`gh[pousr]_*`、`github_pat_*`、`AIza*`、`AKIA*`、`xox[baprs]-*`、`-----BEGIN ... PRIVATE KEY-----`、JWT、`Bearer <token>`，外加 3 个已知原值字符串的逐字节检索。
+扫描覆盖：全仓 140 个文件（含二进制按字节扫），模式 `sk-[A-Za-z0-9]{20,}`、`gh[pousr]_*`、`github_pat_*`、`AIza*`、`AKIA*`、`xox[baprs]-*`、`-----BEGIN ... PRIVATE KEY-----`、JWT、`Bearer <token>`，外加 3 个已知原值字符串的逐字节检索。
 **结果：0 命中。**
 
 仍然包含的本机信息（私密库可接受，需要更干净可以再删）：
 - ~~`files/.dsh/storages/workspace.json`~~ —— 原本含 10 个工作区路径与一条真实姓名标题，**已按你的选择整份删除**
 - 若干文件里的 `C:\Users\51509\...` 路径（桌面启动器命令、dump 快照、MANIFEST）
+
+---
+
+## 15. 变更记录
+
+### 2026-11-01 全量刷新（本次）
+
+- **技能清理（18 个条目）**：`.agents\skills` 从 57 个真目录降到 **40** 个，删掉 17 个 ——
+  9 个 `source-command-obsidian-*` 别名（ingest / init / link / note / notes / project / review / sync / views）+
+  8 个依赖已缺失脚本（`project_kb.py`）的坏技能（source-command-evolve / kb-archive / kb-index / kb-init / kb-lint / kb-status / kb-sync / zotero-notes）；
+  `.claude\skills` 的孤儿真目录 `实验数据整理` 一并删除 → 5 项变 4 项，且 4 项全是 symlink。
+- **排除清单收紧**：`~/.dsh/.dsh-memory/` 与 `~/.dsh/skins/` 自本次起**整目录不入库**（旧版还收了
+  `data/policy.json` 与 `skins/catppuccin/` 的 8 个文件），已从仓库删除；见 §12 与 `MANIFEST.json` 的 `exclusions`。
+- **依赖**：`package.json` 实测 **18 个依赖**（旧版 MANIFEST 误记为 17），6 个版本上调：
+  dshmarket ^1.73.7、@linxin666/dsh-web-all 0.4.13、@linxin666/dsh-client-ui-skill-explorer 0.4.13、
+  @furongjun1999/dsh-memory 0.9.21、@michengai/dsh-skills-manager 1.2.25、billion-context 0.1.210；bundle 仍为 20 个。
+- **新增文件**：`files/.dsh/remote-web-ui-registry/desktop.json`（桌面端配对记录，id/secret 同样抹成占位符）。
+- **配置快照**：`files/dsh-composed-config.yml` 重新 dump，1424 → **1427 行**（本次 `dsh --profile web --dump-config` 生成）。
+- **MANIFEST**：`counts` 全部按实测重算（files 140 / bytes 1408687 / agentPresets 24 / skillsAgents 40 /
+  skillsClaudeReal 0 / skillsClaudeJunctions 4 / bundles 20 / npmDependencies 18 / pnpmPatches 2）；
+  新增 `sha256`（除 `MANIFEST.json` 自身外 139 个文件全覆盖）与 `exclusions` 字段；
+  `files` 清单补上原先漏列的 `.gitattributes`（这也是旧版 166 vs 167 的那一处差）。
+- **不纳入运维脚本**：restart-dsh-web.ps1 / stop-dsh-web.ps1 / install-desktop-shortcut.ps1 / migrate-claude-to-dsh.mjs 按决定不入库。
