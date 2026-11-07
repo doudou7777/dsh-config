@@ -4,6 +4,7 @@ packages:
 nodeLinker: hoisted
 autoInstallPeers: false
 allowBuilds:
+  '@dataiku/uv': true
   cloudflared: false
   cpu-features: false
   node-pty: false

@@ -1,6 +1,6 @@
 {
  "bundle": "dsh-config",
- "capturedAt": "2026-11-01T01:57:52.820Z",
+ "capturedAt": "2026-11-07T01:15:16.481Z",
  "sanitized": true,
  "secretsIncluded": false,
  "sourceMachine": {
@@ -16,13 +16,13 @@
  },
  "counts": {
   "files": 140,
-  "bytes": 1408687,
+  "bytes": 1430514,
   "agentPresets": 24,
   "skillsAgents": 40,
   "skillsClaudeReal": 0,
   "skillsClaudeJunctions": 4,
-  "bundles": 20,
-  "npmDependencies": 18,
+  "bundles": 22,
+  "npmDependencies": 20,
   "pnpmPatches": 2
  },
  "claudeSkillJunctionsToRecreate": [
@@ -38,8 +38,9 @@
   "~/.dsh/sessions、attachments、dsh-session-archive、cache、logs、*.log —— 会话历史与运行日志",
   "~/.dsh/task-board、dsh-agents、dsh-usage、llm-deepseek、desktop-launcher、skin-center、storages —— 运行态数据（storages/workspace.json 曾含本机路径与真实姓名）",
   "~/.dsh/.anonymous-user-id —— 本机匿名标识",
+  "~/.dsh/remote-bridge/devices.json、remote-web-ui-relay-bridge.json —— 已配对设备与 relay 桥接运行态",
   "~/.dsh/profiles/web/node_modules、.backup-*、*.bak-*、*.tmp —— 可重建的安装产物与临时文件",
-  "restart-dsh-web.ps1 / stop-dsh-web.ps1 / install-desktop-shortcut.ps1 / migrate-claude-to-dsh.mjs —— 按用户决定不纳入运维脚本"
+  "restart-dsh-web.ps1 / stop-dsh-web.ps1 / restart-dsh-web-and-open.ps1 / install-desktop-shortcut.ps1 / migrate-claude-to-dsh.mjs —— 按用户决定不纳入运维脚本"
  ],
  "redacted": [
   "DEEPSEEK_API_KEY（cordis.patch.yml 与 dsh-composed-config.yml 各 1 处）",
@@ -49,9 +50,9 @@
   "workspace.json removed (machine paths + real name)"
  ],
  "secretScan": {
-  "filesScanned": 140,
+  "filesScanned": 139,
   "patterns": 9,
-  "knownValues": 4,
+  "knownValues": 6,
   "hits": 0
  },
  "files": [
@@ -199,7 +200,7 @@
  "sha256": {
   ".gitattributes": "23a3772b815f446003b917348b26847388c95e3a5c475dc1c8535f74b8c9cb67",
   ".gitignore": "c1009a9ebb71af2609886b01a9718231a3f493fa64fea3a43b0afd353ab98531",
-  "README.md": "b885a245db268f2d1ab64fad822fd337113781db51cc7a8357079b1344eb60d0",
+  "README.md": "772262458175895a735705f43295d1d6206840d3311afe46cac364d6aff08296",
   "files/.agents/skills/experiment-data-tidy/SKILL.md": "4d5f6b7a80311e201fbe4da513af9782d4f0cd5833c902a0ed997ed0204f9fc4",
   "files/.agents/skills/experiment-data-tidy/整理工具.py": "d5914682854dffc1b25b137f87ea64250cb7834956e9818c5e92cfab37b13963",
   "files/.agents/skills/find-skills/SKILL.md": "c6afc69f805006ad7957642f83c98475b27b2a591b39205f65ab930c79412aa6",
@@ -319,21 +320,21 @@
   "files/.dsh/.agent-presets/tdd-guide/preset.yml": "05c127299be5ea9fe37cab2e651347e83d52f578b5046783b4d15735d7747374",
   "files/.dsh/dsh-skill-hub.json": "34bbffb32b4fe37b12e6e7b0db4be73967273abd5fbc4ef0c44899fa59a444ae",
   "files/.dsh/dsh-web-settings-legacy-import.json": "502d33a7af0693f857345b87df15081050e937514df33fedc88fcf263eb0f748",
-  "files/.dsh/pet.json": "43489634ee6bf4ab3efc3c48f1271d72bac1ba7c8dbe25b6cb9ffc938368b38d",
+  "files/.dsh/pet.json": "d970e0d6246e05827da4c21b5b08dd99efa87a645ff7c94eeb4afc4cd371a865",
   "files/.dsh/profiles/web/.dsh-market/state.json": "826ea01ff9be36ec9eafa0f25d42d9d6f18abcd4dfb2f55bb59403100241af9f",
   "files/.dsh/profiles/web/compatibility.json": "9503f437ad985dee01792d42e7dc49fe5b01837de5910d72f4b46d45726e711d",
-  "files/.dsh/profiles/web/cordis.patch.yml": "5a1fe7b8557936ec38b2696f48aa1bfa48aaadc4742e138158945e7db7a85427",
+  "files/.dsh/profiles/web/cordis.patch.yml": "bf59879e3f2e777834bfa0eab660e122defb51e065e9ca2f23a3c8a66f99be50",
   "files/.dsh/profiles/web/cordis.yml": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
-  "files/.dsh/profiles/web/package.json": "149eff1a527c087d017406aa1da304063b2b43c468f64922cf5d2c4c23f829fe",
+  "files/.dsh/profiles/web/package.json": "aa045366338c534167f80a3de273f8e4a636ce2bac2964c57c0a84fb0001ea98",
   "files/.dsh/profiles/web/patches/@linxin666__dsh-desktop-launcher@0.3.13.patch": "1d495121aeb4b4a8550783d37827e02ddd835c08dafce9181cc6098423e97279",
   "files/.dsh/profiles/web/patches/gongwen-skill@2.15.0.patch": "cf03ac566cb71658e3118362c710683b099b291294675fdc76dfb77ad815c7af",
-  "files/.dsh/profiles/web/pnpm-lock.yaml": "95b94c49496560f6a0a82d0ec32d2ff309b2388e5fb0580f4fc7ca065bb237f8",
-  "files/.dsh/profiles/web/pnpm-workspace.yaml": "493f8286fb3e56ae719427721977ad83e6dbe3ee2b034107df8343a703a67b7a",
-  "files/.dsh/remote-web-ui-registry/desktop.json": "7aa697269deabc13331044b419ce58a05c492f2767764246d26e481ea56c8b73",
-  "files/.dsh/remote-web-ui-registry/web.json": "7aa697269deabc13331044b419ce58a05c492f2767764246d26e481ea56c8b73",
+  "files/.dsh/profiles/web/pnpm-lock.yaml": "adb6966fc71b7d01f845fb1bce32626f226d2c8a52847389b25ffea9dfa68af8",
+  "files/.dsh/profiles/web/pnpm-workspace.yaml": "41651699713847e27a57a7642024fa23d92f9520fd083312efa07ce0ad90e030",
+  "files/.dsh/remote-web-ui-registry/desktop.json": "0f1ab56a68445177494be61999650b198b038a32837d531766fd0f88e5418012",
+  "files/.dsh/remote-web-ui-registry/web.json": "0f1ab56a68445177494be61999650b198b038a32837d531766fd0f88e5418012",
   "files/.dsh/settings.yaml.imported": "06286af19198ada0836f95117d69cb93a843bc29cc0a355b0ad391624af97af9",
   "files/.dsh/skin-center-active.json": "aa76e96d931b2f5b59f8e7cb23d3fd99751d6db47f7d22a0741405fac951ab42",
-  "files/dsh-composed-config.yml": "3e07f1b338f4de22ab3f49d650a180c8c9caf7ba3fe41fe268406f303f087796",
+  "files/dsh-composed-config.yml": "007d9f80dd8c87627b5c7b1aaf5fc2ec24ec9e794439e9c9b477aa8f0a582149",
   "restore.ps1": "61e9c222ed3bce28e4ee81165b2b6d5985b7b7d5971268edd84eb2cbce1fc22f",
   "secrets/credentials.example.yaml": "043423acbff854de500359ca6ffc9150d9f7c13266f37bd54b6608acdf005e76"
  }

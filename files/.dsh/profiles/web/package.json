@@ -11,7 +11,7 @@
     "@michengai/dsh-skills-manager": "1.2.25",
     "@nanmicoder/dsh-agent-teams": "0.1.28",
     "@wxg-prc-cpg/browser-skill-dsh-plugin": "0.4.0",
-    "billion-context": "0.1.210",
+    "billion-context": "0.1.212",
     "dsh-better-sidebar": "^0.28.2",
     "dsh-cost-meter": "^1.9.46",
     "dsh-image-gen": "0.10.0",
@@ -19,7 +19,9 @@
     "dsh-skill-hub": "0.3.30",
     "dsh-wsl-tool": "2.2.4",
     "dshmarket": "^1.73.7",
-    "gongwen-skill": "^2.15.0"
+    "gongwen-skill": "^2.15.0",
+    "@anysearch/anysearch-dsh": "^0.1.8",
+    "@agents-anywhere/dsh-bridge-next": "2.1.0"
   },
   "dsh": {
     "profile": {
@@ -43,7 +45,9 @@
         "dsh-skill-hub",
         "@nanmicoder/dsh-agent-teams",
         "dsh-image-gen",
-        "dsh-plugin-wallpaper-engine"
+        "dsh-plugin-wallpaper-engine",
+        "@anysearch/anysearch-dsh",
+        "@agents-anywhere/dsh-bridge-next"
       ]
     }
   }

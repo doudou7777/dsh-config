@@ -366,11 +366,13 @@
       - 5
       - 8
     argumentsPreviewChars: 500
+# == @deepseek-ai/dsh-base, patched by @anysearch/anysearch-dsh
 - id: web
   name: '@deepseek-ai/dsh-web'
   config:
-    searchProvider: deepseek-official
-    fetchProvider: http
+    searchProvider: anysearch
+    fetchProvider: anysearch
+# == @deepseek-ai/dsh-base
 - id: web-search-deepseek
   name: '@deepseek-ai/dsh-web-search-deepseek'
   config:
@@ -1338,8 +1340,8 @@
   config:
     visible: true
     size: 160
-    right: 694
-    bottom: 631
+    right: 96
+    bottom: 412
     petId: whale-girl-refined
 # == @linxin666/dsh-web-all
 - id: web-ui-preset-center
@@ -1425,3 +1427,12 @@
   name: dsh-plugin-wallpaper-engine-parallax
 - id: wallpaper-engine-fonts
   name: dsh-plugin-wallpaper-engine-fonts
+# == @anysearch/anysearch-dsh
+- id: web-search-anysearch
+  name: '@anysearch/anysearch-dsh'
+  config:
+    apiKeyEnv: ANYSEARCH_API_KEY
+# == @agents-anywhere/dsh-bridge-next
+- id: agents-anywhere-bridge-next
+  name: '@agents-anywhere/dsh-bridge-next'
+  config: {}

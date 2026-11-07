@@ -33,7 +33,7 @@ dsh-config-backup\
   README.md                    ← 本文件
   restore.ps1                  ← 一键还原脚本（新机器上执行）
   MANIFEST.json                ← 文件清单 + 每个文件的 sha256（除自身外全覆盖）+ counts + 排除清单
-  files\dsh-composed-config.yml ← `dsh --profile web --dump-config` 的完整合成结果（1427 行，最权威的现状快照）
+  files\dsh-composed-config.yml ← `dsh --profile web --dump-config` 的完整合成结果（1439 行，2026-11-07 重新 dump，最权威的现状快照）
   files\.dsh\...                ← 需要放回 %USERPROFILE%\.dsh 的配置（不含 node_modules / 会话数据 / .dsh-memory / skins）
   files\.agents\skills\...      ← 40 个技能真目录（放回 %USERPROFILE%\.agents\skills）
   files\.claude\skills\...      ← 0 个真目录：4 个 symlink 不入库，由 restore.ps1 重建 Junction
@@ -65,7 +65,7 @@ dsh-config-backup\
 
 ## 4. 插件与依赖（`~/.dsh/profiles/web/package.json`）
 
-18 个依赖、20 个 bundle，加载顺序即 `dsh.profile.bundles` 数组顺序：
+20 个依赖、22 个 bundle，加载顺序即 `dsh.profile.bundles` 数组顺序：
 
 ```
 @deepseek-ai/dsh-base
@@ -78,7 +78,7 @@ gongwen-skill ^2.15.0
 dsh-better-sidebar ^0.28.2
 @linxin666/dsh-desktop-launcher 0.3.13
 @furongjun1999/dsh-memory 0.9.21
-billion-context 0.1.210
+billion-context 0.1.212
 @linxin666/dsh-client-ui-skill-explorer 0.4.13
 @michengai/dsh-skills-manager 1.2.25
 dsh-wsl-tool 2.2.4
@@ -88,6 +88,8 @@ dsh-skill-hub 0.3.30
 @nanmicoder/dsh-agent-teams 0.1.28
 dsh-image-gen 0.10.0
 dsh-plugin-wallpaper-engine 1.4.0
+@anysearch/anysearch-dsh ^0.1.8
+@agents-anywhere/dsh-bridge-next 2.1.0
 ```
 
 `pnpm-workspace.yaml` 的三个关键点：`nodeLinker: hoisted`、`autoInstallPeers: false`、
@@ -98,6 +100,16 @@ dsh-plugin-wallpaper-engine 1.4.0
 
 这两个补丁是**本地改的**，npm 上没有，必须随包复制，否则行为不一致。
 `compatibility.json` 里有一条兼容性豁免：`@anionex/dsh-vision-toolkit@0.1.48` 允许跑在 `0.2.1-rc.5`。
+
+### 4.1 2026-11-07 新增的两个插件
+
+| 包 | 作用 | 启用与运行要点 |
+| --- | --- | --- |
+| `@anysearch/anysearch-dsh ^0.1.8` | 联网检索：`anysearch_search`、`anysearch_batch_search`、`anysearch_capabilities`，并接管 `web_search` / `web_fetch` 的 provider | 装后当场热挂载，**无需预配 API Key**（官方每天 1000 次免费额度） |
+| `@agents-anywhere/dsh-bridge-next 2.1.0` | Agent Anywhere 手机/其他设备远程控制 | 插件页开关**默认关**；打开后写进的是 `package.json`（不是 `cordis.patch.yml`），**必须真重启** `dsh web` 侧栏才会长出「远程控制」 |
+
+AA 的 peer 本机全部满足：`@deepseek-ai/cordis` 4.0.5（需 ~4.0.4）、`dsh-typert-protocol` 0.2.1-rc.5（需 >=0.2.0-rc.1 <0.3.0-0）、schemastery 3.18.5。
+启动后侧栏会同时有两个入口：本机原有的 `dsh-remote-bridge`「配对手机（协议 v1）」与 AA 的「远程控制」，两者互不替代。
 
 ---
 
@@ -182,6 +194,10 @@ restore.ps1 做的事（可按需手工逐条执行）：
 5. 把 `desktop-launcher.dshCommand` 改成本机 `(Get-Command dsh).Source`；
 6. `cd ~\.dsh\profiles\web; pnpm install`（`patchedDependencies` 会自动打上两个本地补丁）。
 
+⚠️ pnpm 11 的 store 路径与旧版不同：目标机 `node_modules` 若是旧 store 链接出来的，`pnpm install` 会报 `ERR_PNPM_UNEXPECTED_STORE`，
+加 `--store-dir "$env:LOCALAPPDATA\pnpm\store"` 重跑即可。AA 插件带进来的 `@dataiku/uv@0.12.0` 需要放行 postinstall，
+`pnpm-workspace.yaml` 里已写好 `allowBuilds: { '@dataiku/uv': true }`；删掉会报 `ERR_PNPM_IGNORED_BUILDS`，`uv.exe` 不落地。
+
 ---
 
 ## 10. 新机器上必须手工改的项（机器相关）
@@ -200,7 +216,9 @@ restore.ps1 做的事（可按需手工逐条执行）：
 ## 11. 验收清单（新机器启动后逐条核）
 
 - [ ] `dsh --version` = 0.2.1-rc.5；`dsh web` 起得来，端口 8088，绑定 127.0.0.1
-- [ ] 插件管理器里 20 个 bundle 全部 loaded，无 `entry not found` 报错
+- [ ] 插件管理器里 22 个 bundle 全部 loaded，无 `entry not found` 报错
+- [ ] AnySearch 可用：调 `anysearch_capabilities()` 应返回 academic / code / finance … 等域列表（无需 Key）
+- [ ] 侧栏同时有「配对手机（协议 v1）」与「远程控制」两个入口（后者要求 AA 在 `dsh.profile.bundles` 里且真重启过）
 - [ ] 模型默认 `deepseek-official / deepseek-flash`，reasoning effort = max
 - [ ] 权限默认 `danger-full-access`（沙箱 danger-full-access + approval never）
 - [ ] 主题 dark，桌宠「小马小马」在右下；皮肤需在市场重装（`skins/` 未备份）
@@ -224,6 +242,8 @@ restore.ps1 做的事（可按需手工逐条执行）：
 | `~/.dsh/skin-center/wallpapers` | 个人壁纸图片 |
 | `~/.dsh/task-board`、`dsh-agents/ledger.json` | 任务板与团队运行记录（ledger 为空） |
 | `~/.dsh/storages/workspace.json` | 工作区索引含本机路径与真实姓名，**已从仓库删除**（新机器自动重建） |
+| `~/.dsh/remote-bridge/devices.json` | 已配对设备公钥与 token 哈希（本机 4 台）；换机器重新扫码配对即可 |
+| `~/.dsh/remote-web-ui-relay-bridge.json` | relay 桥接运行态（instance id / endpoint / 上游端口），插件自行重建 |
 
 想连记忆一起搬：额外拷 `~/.dsh/.dsh-memory/data/mdcg`（先确认体积）。
 想连皮肤一起搬：额外拷 `~/.dsh/skins/<皮肤名>` 整个目录到新机器的同路径。
@@ -236,6 +256,10 @@ restore.ps1 做的事（可按需手工逐条执行）：
 - 报 `entry not found` → 某个 patch 的 entry id 与插件实际 id 不一致（典型：dsh-memory 的命名空间前缀）。
 - `listen EACCES` → 端口落在 Windows 保留段，换端口。
 - 补丁没生效 → 确认 `pnpm-workspace.yaml` 里有 `patchedDependencies`，并且 `pnpm install` 真的跑过（`node_modules/@linxin666/dsh-desktop-launcher` 内容应与 npm 原版有差异）。
+- **改了插件却“重启没反应”** → 先确认旧进程真的死了：`Get-NetTCPConnection -State Listen -LocalPort 8088 | Select OwningProcess`，再 `Get-Process -Id <pid> | Select StartTime`。启动时间早于这次改动，就是新实例被端口顶掉、旧进程还在服务旧配置。
+- **桌面快捷方式不会重启** → `@linxin666/dsh-desktop-launcher` 的 `launcher.ps1` 只要探到 8088 已通（含 401）就只 `Start-Process` 打开浏览器，不杀旧进程。换配置必须自己 kill + 重启。
+- `ERR_PNPM_UNEXPECTED_STORE` → pnpm 11 换了默认 store，加 `--store-dir "$env:LOCALAPPDATA\pnpm\store"`。
+- `ERR_PNPM_IGNORED_BUILDS: @dataiku/uv` → `pnpm-workspace.yaml` 的 `allowBuilds` 里写 `'@dataiku/uv': true`。
 
 ---
 
@@ -253,7 +277,7 @@ restore.ps1 做的事（可按需手工逐条执行）：
 | 清理编译产物 | 3 个 `__pycache__/` | 删除（`*.pyc` 已进 `.gitignore`） |
 | 加防误提交 | `.gitignore` | 忽略 `.credentials.yaml` / `node_modules` / `*.zip` / `*.log` |
 
-扫描覆盖：全仓 140 个文件（含二进制按字节扫），模式 `sk-[A-Za-z0-9]{20,}`、`gh[pousr]_*`、`github_pat_*`、`AIza*`、`AKIA*`、`xox[baprs]-*`、`-----BEGIN ... PRIVATE KEY-----`、JWT、`Bearer <token>`，外加 3 个已知原值字符串的逐字节检索。
+扫描覆盖：全仓 139 个文件（含二进制按字节扫；`MANIFEST.json` 自身不计），模式 `sk-[A-Za-z0-9]{20,}`、`gh[pousr]_*`、`github_pat_*`、`AIza*`、`AKIA*`、`xox[baprs]-*`、`-----BEGIN ... PRIVATE KEY-----`、JWT、`Bearer <token>`，外加 6 个已知原值字符串（DeepSeek key、两个 registry secret、browser-session secret、两个 instance id）的逐字节检索。
 **结果：0 命中。**
 
 仍然包含的本机信息（私密库可接受，需要更干净可以再删）：
@@ -264,7 +288,20 @@ restore.ps1 做的事（可按需手工逐条执行）：
 
 ## 15. 变更记录
 
-### 2026-11-01 全量刷新（本次）
+### 2026-11-07 增量刷新（本次）
+
+- **新增两个插件**：`@anysearch/anysearch-dsh ^0.1.8`（AnySearch 联网检索）、`@agents-anywhere/dsh-bridge-next 2.1.0`（Agent Anywhere 远程控制）。
+  依赖 18 → **20**，bundle 20 → **22**，两者都在 `dependencies` 与 `dsh.profile.bundles` 双写。
+- **生态影响**：AnySearch 注册 `anysearch_search` / `anysearch_batch_search` / `anysearch_capabilities`，并接管 `web_search` / `web_fetch` 的 provider；
+  AA 在侧栏加「远程控制」入口，与本机原有 `dsh-remote-bridge` 的「配对手机（协议 v1）」并列。
+- **验证**：AnySearch `anysearch_capabilities()` 实跑成功（返回 academic / code / finance … 域列表）；AA 在 2026-11-07 08:50 真重启后侧栏出现「远程控制」。
+- **包内容**：`files/dsh-composed-config.yml` 重新 dump（1427 → **1439** 行）；`cordis.patch.yml` 只有桌宠位置变化（right 694→96、bottom 631→412）；
+  `pnpm-workspace.yaml` 新增 `allowBuilds: {'@dataiku/uv': true}`；`billion-context` 0.1.210 → 0.1.212。
+- **MANIFEST**：files **140** / bytes 以 `MANIFEST.json` 的 `counts.bytes` 为准 / agentPresets 24 / skillsAgents 40 / skillsClaudeJunctions 4 / bundles 22 / npmDependencies 20 / pnpmPatches 2；
+  `sha256` 覆盖除 `MANIFEST.json` 外 139 个文件；脱敏扫描 139 文件、9 模式 + 6 已知原值 → **0 命中**。
+- **README**：新增 §4.1（两个新插件的行为与“启用开关写在 package.json、必须真重启”的坑）、§13 四条排错（重启没生效 / 快捷方式不重启 / store 不一致 / ignored builds）、§12 两条运行态排除项。
+
+### 2026-11-01 全量刷新（上次）
 
 - **技能清理（18 个条目）**：`.agents\skills` 从 57 个真目录降到 **40** 个，删掉 17 个 ——
   9 个 `source-command-obsidian-*` 别名（ingest / init / link / note / notes / project / review / sync / views）+
